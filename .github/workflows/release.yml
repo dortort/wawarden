@@ -131,7 +131,7 @@ jobs:
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
 
       - name: Generate SBOM for linux/amd64
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           file: dist/wawarden_${{ env.VERSION }}_linux_amd64
           format: spdx-json
@@ -140,7 +140,7 @@ jobs:
           upload-release-assets: false
 
       - name: Generate SBOM for linux/arm64
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           file: dist/wawarden_${{ env.VERSION }}_linux_arm64
           format: spdx-json
@@ -149,7 +149,7 @@ jobs:
           upload-release-assets: false
 
       - name: Generate SBOM for darwin/amd64
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           file: dist/wawarden_${{ env.VERSION }}_darwin_amd64
           format: spdx-json
@@ -158,7 +158,7 @@ jobs:
           upload-release-assets: false
 
       - name: Generate SBOM for darwin/arm64
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           file: dist/wawarden_${{ env.VERSION }}_darwin_arm64
           format: spdx-json
@@ -218,7 +218,7 @@ jobs:
         run: hack/repro-build.sh oci
 
       - name: Generate SBOM for linux/amd64
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           file: dist/wawarden_${{ env.VERSION }}_linux_amd64
           format: spdx-json
@@ -227,7 +227,7 @@ jobs:
           upload-release-assets: false
 
       - name: Generate SBOM for linux/arm64
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           file: dist/wawarden_${{ env.VERSION }}_linux_arm64
           format: spdx-json
@@ -236,7 +236,7 @@ jobs:
           upload-release-assets: false
 
       - name: Generate SBOM for darwin/amd64
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           file: dist/wawarden_${{ env.VERSION }}_darwin_amd64
           format: spdx-json
@@ -245,7 +245,7 @@ jobs:
           upload-release-assets: false
 
       - name: Generate SBOM for darwin/arm64
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           file: dist/wawarden_${{ env.VERSION }}_darwin_arm64
           format: spdx-json
