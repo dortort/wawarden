@@ -12,6 +12,11 @@ from urllib.parse import urlsplit
 import yaml
 
 AGENT_SKILLS_SCHEMA = "https://schemas.agentskills.io/discovery/0.2.0/schema.json"
+CF_BEACON_SRC = "https://static.cloudflareinsights.com/beacon.min.js"
+CF_BEACON_TAG = (
+    '<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" '
+    'data-cf-beacon=\'{"token": "dc9ec53911824f09bcca80eed4a73fbb"}\'></script>'
+)
 META_DESC_RE = re.compile(r'<meta\s+name="description"\s+content="([^"]*)"')
 ALT_MD_RE = re.compile(r'<link\s+rel="alternate"\s+type="text/markdown"\s+href="([^"]+)"')
 MD_LINK_RE = re.compile(r"!?\[(?:[^\[\]]|\[[^\[\]]*\])*\]\((<[^>]*>|[^\s)]+)(?:\s+\"[^\"]*\"|\s+'[^']*')?\)")
@@ -88,6 +93,16 @@ def verify_markdown_links(md_path: pathlib.Path, site_dir: pathlib.Path, errors:
             errors.append(f"{rel}:{lineno}: non-absolute link {target!r}")
 
 
+def verify_analytics_beacon(html_path: pathlib.Path, site_dir: pathlib.Path, page_html: str, errors: list[str]) -> None:
+    rel_html = html_path.relative_to(site_dir).as_posix()
+    src_count = page_html.count(CF_BEACON_SRC)
+    tag_count = page_html.count(CF_BEACON_TAG)
+    if tag_count != 1 or src_count != 1:
+        errors.append(
+            f"{rel_html}: expected Cloudflare Web Analytics beacon once (tag={tag_count}, src={src_count})"
+        )
+
+
 def verify_pages(site_dir: pathlib.Path, site_base: str, site_description: str, errors: list[str]) -> set[str]:
     html_pages = sorted(site_dir.rglob("index.html"))
     if not html_pages:
@@ -106,6 +121,7 @@ def verify_pages(site_dir: pathlib.Path, site_base: str, site_description: str, 
         else:
             verify_markdown_links(md_path, site_dir, errors)
         page_html = html_path.read_text(encoding="utf-8")
+        verify_analytics_beacon(html_path, site_dir, page_html, errors)
         head = page_html.split("</head>", 1)[0]
         alt = ALT_MD_RE.search(head)
         if not alt:
@@ -123,6 +139,9 @@ def verify_pages(site_dir: pathlib.Path, site_base: str, site_description: str, 
                 errors.append(f"{rel_html}: duplicates meta description of {seen_descriptions[desc]}")
             else:
                 seen_descriptions[desc] = rel_html
+    not_found = site_dir / "404.html"
+    if not_found.is_file():
+        verify_analytics_beacon(not_found, site_dir, not_found.read_text(encoding="utf-8"), errors)
     return expected_md_urls
 
 
