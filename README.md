@@ -11,6 +11,11 @@
   <a href="https://github.com/dortort/wawarden/releases">Releases</a>
 </p>
 
+<p align="center">
+  <a href="https://glama.ai/mcp/servers/dortort/wawarden"><img src="https://glama.ai/mcp/servers/dortort/wawarden/badges/score.svg" alt="dortort/wawarden MCP server" height="20"></a>
+  <a href="https://mcprush.com/to/wawarden-mcp?ref=badge"><img src="https://mcprush.com/badge/wawarden-mcp/score.svg" alt="WaWarden MCP on mcprush" height="20"></a>
+</p>
+
 WaWarden is a self-hosted WhatsApp gateway. It links to one personal WhatsApp
 account as a companion device and keeps that account's messages in a local
 archive. It exposes that archive to your own AI agents and applications, over
