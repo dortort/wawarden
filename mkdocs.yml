@@ -19,11 +19,11 @@ hooks:
 
 theme:
   name: material
+  custom_dir: website/overrides
   language: en
   logo: assets/logo.svg
   favicon: assets/favicon.svg
-  # No Google Fonts: the guide's face is Helvetica Neue, set from the system in
-  # website.css, so the site makes no third-party requests.
+  # No Google Fonts: website.css uses the system Helvetica Neue face.
   font: false
   icon:
     repo: fontawesome/brands/github
