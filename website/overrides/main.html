@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+
+{% block scripts %}
+  {{ super() }}
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dc9ec53911824f09bcca80eed4a73fbb"}'></script>
+{% endblock %}
