@@ -665,9 +665,9 @@ func pairedApp(t *testing.T, client *stubClient, recipient string) (*App, *syncB
 }
 
 func TestTheServiceTakesOneEncryptedBackupOnceTheSyncSettles(t *testing.T) {
-	id, err := age.GenerateX25519Identity()
+	id, err := age.GenerateHybridIdentity()
 	if err != nil {
-		t.Fatalf("GenerateX25519Identity: %v", err)
+		t.Fatalf("GenerateHybridIdentity: %v", err)
 	}
 	a, logs, clock, dir := pairedApp(t, newStubClient(), id.Recipient().String())
 	if a.backup == nil || len(logs.find("backup_disabled")) != 0 {
@@ -715,9 +715,9 @@ func TestTheServiceTakesOneEncryptedBackupOnceTheSyncSettles(t *testing.T) {
 }
 
 func TestTheEngineReportsEveryUnpairingToTheBackupTrigger(t *testing.T) {
-	id, err := age.GenerateX25519Identity()
+	id, err := age.GenerateHybridIdentity()
 	if err != nil {
-		t.Fatalf("GenerateX25519Identity: %v", err)
+		t.Fatalf("GenerateHybridIdentity: %v", err)
 	}
 	client := newStubClient()
 	a, _, _, _ := pairedApp(t, client, id.Recipient().String())

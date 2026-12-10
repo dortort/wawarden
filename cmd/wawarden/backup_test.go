@@ -79,9 +79,9 @@ func decryptedBackup(t *testing.T) (plaintext []byte, key string) {
 		t.Fatalf("session.Open: %v", err)
 	}
 	defer func() { _ = sess.Close() }()
-	id, err := age.GenerateX25519Identity()
+	id, err := age.GenerateHybridIdentity()
 	if err != nil {
-		t.Fatalf("GenerateX25519Identity: %v", err)
+		t.Fatalf("GenerateHybridIdentity: %v", err)
 	}
 	tk, err := backup.New(backup.Options{DataDir: dir, UID: os.Geteuid(), Recipient: id.Recipient().String(), Version: "v1.0.0-test",
 		Archive: archive, Session: sess, Notify: quietBackups{}})

@@ -50,9 +50,9 @@ func TestTheFakeEngineOpensNoSessionAndWaitsForPairing(t *testing.T) {
 }
 
 func TestTheFakeEngineSaysItTakesNoBackup(t *testing.T) {
-	id, err := age.GenerateX25519Identity()
+	id, err := age.GenerateHybridIdentity()
 	if err != nil {
-		t.Fatalf("GenerateX25519Identity: %v", err)
+		t.Fatalf("GenerateHybridIdentity: %v", err)
 	}
 	cfg := testConfig(t, "")
 	cfg.OwnerPhone, cfg.HistoryMaxBytes, cfg.BackupRecipient = "+15550100009", config.DefaultHistoryMaxBytes, id.Recipient().String()
