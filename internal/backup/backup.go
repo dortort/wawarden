@@ -139,7 +139,7 @@ func parseRecipient(s string) (age.Recipient, error) {
 	if s == "" || strings.ContainsFunc(s, func(r rune) bool { return r <= ' ' || r > '~' }) {
 		return nil, errRecipient
 	}
-	recipients, err := age.ParseRecipients(strings.NewReader(s))
+	recipients, err := age.ParseRecipients(strings.NewReader(s)) //nolint:staticcheck // SA1019: WaWarden accepts both X25519 (age1...) and post-quantum hybrid (age1pq1...) recipients
 	if err != nil || len(recipients) != 1 {
 		return nil, errRecipient
 	}

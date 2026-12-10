@@ -59,7 +59,7 @@ func withDataDir(t *testing.T, vars map[string]string) map[string]string {
 const syntheticSecret = "synthetic-webhook-secret-of-forty-two-bytes"
 
 var syntheticAgeSecret, syntheticAgeRecipient = func() (string, string) {
-	id, err := age.GenerateX25519Identity()
+	id, err := age.GenerateHybridIdentity()
 	if err != nil {
 		panic(err)
 	}

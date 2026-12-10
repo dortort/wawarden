@@ -67,11 +67,11 @@ func (r *recorder) BackupPruneFailed(reason string) {
 	r.pruneFailed = append(r.pruneFailed, reason)
 }
 
-func identity(t *testing.T) *age.X25519Identity {
+func identity(t *testing.T) *age.HybridIdentity {
 	t.Helper()
-	id, err := age.GenerateX25519Identity()
+	id, err := age.GenerateHybridIdentity()
 	if err != nil {
-		t.Fatalf("GenerateX25519Identity: %v", err)
+		t.Fatalf("GenerateHybridIdentity: %v", err)
 	}
 	return id
 }
@@ -668,11 +668,11 @@ func TestTruncatedAndAlteredBackupsFailToDecrypt(t *testing.T) {
 }
 
 func TestRecipientsAreParsedWithoutEchoingTheValue(t *testing.T) {
-	x := identity(t)
-	hybrid, err := age.GenerateHybridIdentity()
+	x, err := age.GenerateX25519Identity() //nolint:staticcheck // SA1019: intentionally exercises X25519 recipient support
 	if err != nil {
-		t.Fatalf("GenerateHybridIdentity: %v", err)
+		t.Fatalf("GenerateX25519Identity: %v", err)
 	}
+	hybrid := identity(t)
 	for _, valid := range []string{x.Recipient().String(), hybrid.Recipient().String()} {
 		if err := CheckRecipient(valid); err != nil {
 			t.Errorf("CheckRecipient refused a valid recipient: %v", err)
